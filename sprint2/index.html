@@ -2,413 +2,403 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sprint 2: Gestió de processos i sistemes de fitxers en Linux.">
-  <meta name="author" content="Nom Cognom1 Cognom2">
-  <meta name="keywords" content="Sprint 2, Linux, Ubuntu, Processos, Sistemes de fitxers">
-  <title>Sprint 2 · Linux</title>
-  <link rel="stylesheet" href="../css/estils.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Josep Pardo">
+    <meta name="description" content="Documentació de les pràctiques del Sprint 2 de sistemes operatius.">
+    <meta name="keywords" content="Ubuntu, Linux, Sprint 2, processos, fitxers, còpies de seguretat, formateig">
+    <title>Sprint 2 - Sistemes Operatius</title>
+    <link rel="stylesheet" href="../css/estils.css">
 </head>
 
 <body>
 
-<header class="hero">
-  <nav class="hero-nav">
-    <a href="../index.html">Portada</a>
-    <a href="../sprints.html">Windows</a>
-    <a href="https://github.com/" target="_blank" rel="noopener">Codi a GitHub ↗</a>
-  </nav>
+<header>
+    <h1>Sprint 2 - Sistemes Operatius</h1>
+    <p>Documentació de les pràctiques realitzades amb Ubuntu</p>
 
-  <div class="hero-titol">
-    <p class="miguetes">
-      <a href="../index.html">Portada</a> /
-      <a href="../sprints.html">Windows</a> / Sprint 2
-    </p>
-    <h1>Sprint 2 · Linux</h1>
-    <p class="subtitol">Gestió de processos i sistemes de fitxers</p>
-  </div>
+    <nav>
+        <a href="../index.html">Inici</a>
+        <a href="../sprints.html">Sprints</a>
+        <a href="#contingut">Pràctiques</a>
+    </nav>
 </header>
 
-<main class="contenidor">
-<section class="panell">
+<main>
+
+    <section id="introduccio">
+        <h2>Introducció</h2>
+        <p>
+            En aquest Sprint 2 hem treballat diferents aspectes del sistema operatiu
+            Ubuntu. Hem practicat la gestió de processos, els sistemes de fitxers,
+            les còpies de seguretat, l'automatització de tasques i el formateig
+            i la recuperació d'informació.
+        </p>
+    </section>
+
+    <section id="contingut">
+        <h2>Índex de les pràctiques</h2>
+        <ol>
+            <li><a href="#processos">Gestió de processos</a></li>
+            <li><a href="#scripts">Scripts i processos</a></li>
+            <li><a href="#prioritats">Prioritats i senyals dels processos</a></li>
+            <li><a href="#fitxers">Sistemes de fitxers</a></li>
+            <li><a href="#particions">Particions i formatació</a></li>
+            <li><a href="#muntatge">Muntatge de particions</a></li>
+            <li><a href="#copies">Còpies de seguretat</a></li>
+            <li><a href="#cp">Còpies amb cp</a></li>
+            <li><a href="#rsync">Còpies amb rsync</a></li>
+            <li><a href="#dd">Imatges de disc amb dd</a></li>
+            <li><a href="#dejadup">Còpies amb Déjà Dup</a></li>
+            <li><a href="#cron">Automatització amb cron i anacron</a></li>
+            <li><a href="#formateig">Formateig i comprovació de fitxers</a></li>
+        </ol>
+    </section>
+
+    <section id="processos">
+        <h2>1. Gestió de processos</h2>
+
+        <p>
+            En aquesta pràctica hem après a consultar els processos que estan
+            funcionant a Ubuntu i a veure informació sobre el seu estat.
+        </p>
+
+        <h3>Comandes utilitzades</h3>
+        <ul>
+            <li><strong>ps:</strong> mostra els processos que s'estan executant.</li>
+            <li><strong>top:</strong> mostra els processos i el consum de recursos en temps real.</li>
+            <li><strong>pgrep:</strong> busca processos pel seu nom.</li>
+            <li><strong>grep:</strong> filtra les línies que contenen un text concret.</li>
+        </ul>
+
+        <pre><code>ps aux
+top
+pgrep nom_del_proces
+ps aux | grep nom_del_proces</code></pre>
+    </section>
+
+    <section id="scripts">
+        <h2>2. Scripts i processos</h2>
+
+        <p>
+            També hem treballat amb scripts de Bash per executar diferents
+            tasques automàticament. Hem creat i executat scripts relacionats
+            amb processos, còpies i descàrregues.
+        </p>
+
+        <p>Alguns dels scripts treballats durant la pràctica són:</p>
+
+        <ul>
+            <li><strong>minador:</strong> script utilitzat per treballar amb processos.</li>
+            <li><strong>backup_nocturn:</strong> script relacionat amb les còpies de seguretat.</li>
+            <li><strong>espia:</strong> script per observar processos.</li>
+            <li><strong>descarrega.sh:</strong> script per realitzar descàrregues.</li>
+            <li><strong>sospitosos.sh:</strong> script per buscar processos sospitosos.</li>
+        </ul>
+
+        <p>Per donar permisos d'execució a un script i executar-lo:</p>
+
+        <pre><code>chmod +x nom_script.sh
+./nom_script.sh</code></pre>
+    </section>
+
+    <section id="prioritats">
+        <h2>3. Prioritats i senyals dels processos</h2>
+
+        <p>
+            En aquesta part hem après a controlar els processos, canviar-ne
+            la prioritat i enviar-los senyals.
+        </p>
+
+        <ul>
+            <li><strong>jobs:</strong> mostra els treballs que tenim en segon pla.</li>
+            <li><strong>fg:</strong> torna un procés al primer pla.</li>
+            <li><strong>bg:</strong> continua un procés en segon pla.</li>
+            <li><strong>renice:</strong> modifica la prioritat d'un procés.</li>
+            <li><strong>kill:</strong> envia un senyal a un procés.</li>
+            <li><strong>nohup:</strong> permet continuar executant un procés encara que tanquem el terminal.</li>
+        </ul>
+
+        <pre><code>jobs
+fg
+bg
+renice 10 -p PID
+kill PID
+nohup ./script.sh &</code></pre>
+    </section>
+
+    <section id="fitxers">
+        <h2>4. Sistemes de fitxers</h2>
+
+        <p>
+            En aquesta pràctica hem treballat amb discos i sistemes de fitxers
+            a Ubuntu. Hem après a identificar els dispositius connectats i
+            consultar les particions disponibles.
+        </p>
+
+        <pre><code>lsblk
+sudo fdisk -l</code></pre>
+
+        <p>
+            També hem treballat amb diferents sistemes de fitxers, com ara
+            ext4 i NTFS.
+        </p>
+    </section>
+
+    <section id="particions">
+        <h2>5. Particions i formatació</h2>
+
+        <p>
+            Hem utilitzat l'eina fdisk per crear i gestionar particions
+            en els discos virtuals afegits a la màquina Ubuntu.
+        </p>
+
+        <pre><code>sudo fdisk /dev/sdd</code></pre>
+
+        <p>
+            Després de crear les particions, les hem formatat amb el sistema
+            de fitxers corresponent.
+        </p>
+
+        <pre><code>sudo mkfs.ext4 /dev/sdd1</code></pre>
+
+        <p>
+            És important comprovar sempre quin disc estem utilitzant abans
+            de modificar-ne les particions o formatar-lo.
+        </p>
+    </section>
+
+    <section id="muntatge">
+        <h2>6. Muntatge de particions</h2>
+
+        <p>
+            Per poder utilitzar una partició, primer l'hem de muntar en
+            una carpeta del sistema. També hem treballat amb el fitxer
+            /etc/fstab per configurar el muntatge automàtic.
+        </p>
+
+        <pre><code>sudo mkdir -p /mnt/prova
+sudo mount /dev/sdd1 /mnt/prova
+ls -l /mnt/prova
+sudo blkid</code></pre>
+
+        <p>
+            Amb la comanda blkid podem consultar l'UUID de les particions.
+            Aquest identificador es pot utilitzar dins de /etc/fstab.
+        </p>
+    </section>
+
+    <section id="copies">
+        <h2>7. Còpies de seguretat</h2>
+
+        <p>
+            En aquesta pràctica hem après la importància de fer còpies de
+            seguretat per poder recuperar informació si s'esborra o es perd.
+        </p>
+
+        <p>Hem treballat diferents tipus de còpies:</p>
+
+        <ul>
+            <li><strong>Completa:</strong> copia totes les dades cada vegada.</li>
+            <li><strong>Incremental:</strong> copia els canvis des de l'última còpia.</li>
+            <li><strong>Diferencial:</strong> copia els canvis des de l'última còpia completa.</li>
+        </ul>
+
+        <p>
+            També hem vist la regla 3-2-1: tenir tres còpies de les dades,
+            en dos suports diferents i una còpia fora de l'edifici.
+        </p>
+    </section>
+
+    <section id="cp">
+        <h2>8. Còpies de seguretat amb cp</h2>
+
+        <p>
+            Hem utilitzat la comanda cp per copiar carpetes i fitxers
+            a una altra ubicació. Amb l'opció -a es conserven els atributs
+            i l'estructura dels fitxers.
+        </p>
+
+        <pre><code>cp -a origen destinacio</code></pre>
+
+        <p>
+            Després també hem comprovat que els fitxers copiats es podien
+            recuperar a la seva ubicació original.
+        </p>
+    </section>
+
+    <section id="rsync">
+        <h2>9. Còpies de seguretat amb rsync</h2>
+
+        <p>
+            Amb rsync hem pogut sincronitzar carpetes. Aquesta comanda
+            permet copiar els canvis i mantenir actualitzada una còpia
+            de seguretat.
+        </p>
+
+        <pre><code>rsync -a origen/ destinacio/</code></pre>
+
+        <p>
+            També hem treballat amb opcions com --delete i --backup
+            per gestionar fitxers eliminats i conservar versions anteriors.
+        </p>
+
+        <pre><code>rsync -a --delete --backup \
+--backup-dir=/mnt/copies/esborrats \
+~/sala/ /mnt/copies/sala_rsync/</code></pre>
+    </section>
+
+    <section id="dd">
+        <h2>10. Imatges de disc amb dd</h2>
+
+        <p>
+            Amb dd hem après a crear una imatge exacta d'un disc o d'una
+            partició. A diferència de copiar només els fitxers, aquesta
+            comanda copia les dades sector a sector.
+        </p>
+
+        <pre><code>sudo dd if=/dev/dispositiu of=disc.img</code></pre>
+
+        <p>
+            Aquesta tècnica permet guardar una imatge per poder recuperar
+            o clonar el contingut del dispositiu.
+        </p>
+    </section>
+
+    <section id="dej adup">
+        <h2>11. Còpies de seguretat amb Déjà Dup</h2>
+
+        <p>
+            També hem utilitzat l'aplicació gràfica Déjà Dup per fer
+            còpies de seguretat i recuperar fitxers.
+        </p>
+
+        <p>Durant la pràctica hem treballat aquests passos:</p>
+
+        <ol>
+            <li>Preparar el disc i les carpetes on guardarem les còpies.</li>
+            <li>Configurar Déjà Dup amb la ubicació de la còpia.</li>
+            <li>Fer una còpia de seguretat de les carpetes seleccionades.</li>
+            <li>Modificar o eliminar un fitxer per comprovar la recuperació.</li>
+            <li>Restaurar el fitxer utilitzant l'aplicació.</li>
+        </ol>
+
+        <p>
+            Aquesta pràctica ens ha servit per comprovar que una còpia
+            de seguretat és útil si després podem recuperar les dades.
+        </p>
+    </section>
+
+    <section id="cron">
+        <h2>12. Automatització amb cron i anacron</h2>
+
+        <p>
+            En aquesta pràctica hem après a programar tasques perquè
+            s'executin automàticament sense haver-les de fer manualment.
+        </p>
+
+        <h3>cron</h3>
+
+        <p>
+            cron permet executar una tasca en una hora i un dia determinats.
+            Hem creat un script per fer una còpia de seguretat automàtica.
+        </p>
+
+        <pre><code>sudo apt install cron
+crontab -e</code></pre>
+
+        <p>
+            Un exemple de programació per executar una tasca cada dia
+            a les dues de la matinada és:
+        </p>
+
+        <pre><code>0 2 * * * /home/usuari/escape/copia_nit.sh</code></pre>
+
+        <h3>anacron</h3>
+
+        <p>
+            anacron permet executar tasques periòdiques encara que
+            l'ordinador estigués apagat a l'hora prevista. Quan s'engega,
+            pot executar les tasques que han quedat pendents.
+        </p>
+
+        <p>
+            També hem treballat amb les tasques de cron diàries i amb
+            els scripts que es guarden a /etc/cron.daily.
+        </p>
+    </section>
+
+    <section id="formateig">
+        <h2>13. Formateig i comprovació de fitxers</h2>
+
+        <p>
+            En aquesta última pràctica hem treballat amb fitxers de
+            comprovació, imatges de disc i recuperació de fitxers.
+            També hem utilitzat diferents comandes per buscar informació
+            dins dels fitxers.
+        </p>
+
+        <h3>Comprovació amb hashes</h3>
+
+        <p>
+            Hem consultat el fitxer originals.sha, que conté els hashes
+            dels fitxers originals. Aquests valors serveixen per comprovar
+            si els fitxers continuen tenint el mateix contingut.
+        </p>
+
+        <pre><code>cat originals.sha</code></pre>
+
+        <h3>Consultar el contingut d'una carpeta</h3>
+
+        <p>
+            Hem utilitzat ls -l per veure els fitxers i directoris
+            que hi ha dins de la ubicació /mnt/prova.
+        </p>
+
+        <pre><code>ls -l /mnt/prova</code></pre>
+
+        <h3>Buscar text dins d'una imatge de disc</h3>
+
+        <p>
+            Amb strings podem extreure cadenes de text que es troben
+            dins d'un fitxer. Després, amb grep, podem filtrar el resultat
+            per trobar una paraula concreta.
+        </p>
+
+        <pre><code>strings -e S disc.img | grep pizza</code></pre>
+
+        <h3>Filtrar fitxers recuperats</h3>
+
+        <p>
+            Finalment, hem utilitzat grep -v per mostrar les línies
+            que no contenen una paraula concreta. En aquest cas,
+            hem filtrat els resultats que contenien dovecot.
+        </p>
+
+        <pre><code>ls recup_zeros.1 | grep -v dovecot</code></pre>
+    </section>
+
+    <section id="conclusio">
+        <h2>Conclusió</h2>
+
+        <p>
+            Amb totes aquestes pràctiques hem après a utilitzar diferents
+            eines de Linux per gestionar processos, discos, particions
+            i sistemes de fitxers. També hem practicat com fer còpies
+            de seguretat, recuperar informació i automatitzar tasques.
+        </p>
+
+        <p>
+            Aquestes activitats ens han ajudat a conèixer millor el
+            funcionament d'Ubuntu i a treballar amb la terminal.
+        </p>
+    </section>
 
-<a id="index-apartats"></a>
-
-<table class="taula-apartats">
-  <thead>
-    <tr><th>#</th><th>Apartat</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>1</td><td><a href="#apartat1">Gestió de processos</a></td></tr>
-    <tr><td>2</td><td><a href="#apartat2">Creació dels scripts</a></td></tr>
-    <tr><td>3</td><td><a href="#apartat3">Reconeixement i consum de recursos</a></td></tr>
-    <tr><td>4</td><td><a href="#apartat4">Filtrar i controlar processos</a></td></tr>
-    <tr><td>5</td><td><a href="#apartat5">Primer i segon pla</a></td></tr>
-    <tr><td>6</td><td><a href="#apartat6">Prioritat i finalització de processos</a></td></tr>
-    <tr><td>7</td><td><a href="#apartat7">Sistemes de fitxers</a></td></tr>
-    <tr><td>8</td><td><a href="#apartat8">Particionar i formatar el disc</a></td></tr>
-    <tr><td>9</td><td><a href="#apartat9">Muntatge de les particions</a></td></tr>
-    <tr><td>10</td><td><a href="#apartat10">Muntatge permanent amb fstab</a></td></tr>
-  </tbody>
-</table>
-
-
-<!-- GESTIÓ DE PROCESSOS -->
-
-<article class="apartat" id="apartat1">
-
-<h2>1. Gestió de processos</h2>
-
-<p>En aquesta part del Sprint 2 aprenem a crear processos, consultar-ne l'estat i controlar els recursos que utilitzen.</p>
-
-<p>Primer creem una carpeta per treballar:</p>
-
-<pre><code>mkdir ~/missio
-cd ~/missio
-pwd</code></pre>
-
-<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-
-</article>
-
-
-<article class="apartat" id="apartat2">
-
-<h2>2. Creació dels scripts</h2>
-
-<p>Creem diferents scripts per simular processos que consumeixen recursos de l'ordinador.</p>
-
-<p><strong>Minador:</strong> consumeix CPU constantment.</p>
-
-<pre><code>nano minador
-
-#!/bin/bash
-while true; do :; done</code></pre>
-
-<p><strong>Backup nocturn:</strong> simula una còpia de seguretat.</p>
-
-<pre><code>nano backup_nocturn
-
-#!/bin/bash
-while true; do sleep 60; done</code></pre>
-
-<p><strong>Espia:</strong> evita tancar-se amb SIGTERM.</p>
-
-<pre><code>nano espia
-
-#!/bin/bash
-trap 'echo "[espia] SIGTERM? Ni parlar-ne!"' TERM
-while true; do sleep 2; done</code></pre>
-
-<p><strong>Descarrega.sh:</strong> simula una descàrrega i guarda el progrés.</p>
-
-<pre><code>nano descarrega.sh
-
-#!/bin/bash
-taskset -cp 0 $$ > /dev/null
-for i in $(seq 1 100); do
-  for ((j=0; j<200000; j++)); do :; done
-  echo "Descarregant ubuntu.iso... $i %" > ~/missio/progres.txt
-done
-echo "ubuntu.iso COMPLETADA" > ~/missio/progres.txt</code></pre>
-
-<p>Finalment, creem el script que engega els processos:</p>
-
-<pre><code>nano sospitosos.sh
-
-#!/bin/bash
-cd ~/missio
-taskset -c 0 ./minador &
-taskset -c 0 ./minador &
-./backup_nocturn &
-./espia &
-echo "Fet. El servidor comença a anar lent..."</code></pre>
-
-<p>Donem permisos d'execució als fitxers:</p>
-
-<pre><code>chmod +x minador backup_nocturn espia descarrega.sh sospitosos.sh</code></pre>
-
-<p>I executem el script:</p>
-
-<pre><code>./sospitosos.sh</code></pre>
-
-<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-
-</article>
-
-
-<article class="apartat" id="apartat3">
-
-<h2>3. Reconeixement i consum de recursos</h2>
-
-<p>Utilitzem diferents ordres per consultar els processos del sistema.</p>
-
-<pre><code>echo $$          # PID de la shell
-ps               # Processos de la terminal
-ps -A | wc -l    # Comptar processos
-ps -u $USER      # Processos del nostre usuari
-pstree -p $USER  # Arbre de processos</code></pre>
-
-<p>Per observar el consum de recursos obrim:</p>
-
-<pre><code>top</code></pre>
-
-<p>Dins de top podem utilitzar aquestes tecles:</p>
-
-<ul>
-  <li><strong>P:</strong> ordenar per consum de CPU.</li>
-  <li><strong>M:</strong> ordenar per memòria.</li>
-  <li><strong>1:</strong> veure cada CPU separadament.</li>
-  <li><strong>Q:</strong> sortir.</li>
-</ul>
-
-<p>També podem mostrar els cinc processos que més CPU consumeixen:</p>
-
-<pre><code>ps aux --sort=-%cpu | head -6</code></pre>
-
-<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-
-</article>
-
-
-<article class="apartat" id="apartat4">
-
-<h2>4. Filtrar i controlar processos</h2>
-
-<p>Amb grep i pgrep podem buscar processos concrets.</p>
-
-<pre><code>ps aux | grep minador
-ps aux | grep [m]inador
-pgrep minador
-pgrep -l 'minador|espia|backup'</code></pre>
-
-<p>Per mostrar informació concreta dels processos:</p>
-
-<pre><code>ps -o pid,ppid,stat,etime,%cpu,comm -C minador,espia,backup_nocturn</code></pre>
-
-<p>També podem consultar quin és el procés pare:</p>
-
-<pre><code>ps -o pid,comm -p 1738</code></pre>
-
-<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-
-</article>
-
-
-<article class="apartat" id="apartat5">
-
-<h2>5. Primer i segon pla</h2>
-
-<p>Utilitzem dues terminals, T1 i T2, per controlar la descàrrega i observar-ne el progrés.</p>
-
-<p>A T1 creem el fitxer de progrés:</p>
-
-<pre><code>cd ~/missio
-echo "Encara no ha començat" > progres.txt</code></pre>
-
-<p>A T2 obrim un monitor que actualitza la informació cada segon:</p>
-
-<pre><code>watch -n 1 cat progres.txt</code></pre>
-
-<p>A T1 executem la descàrrega:</p>
-
-<pre><code>./descarrega.sh</code></pre>
-
-<p>Les ordres principals per controlar-la són:</p>
-
-<pre><code>Ctrl + Z    # Aturar temporalment
-jobs -l     # Consultar les tasques
-fg %1       # Continuar en primer pla
-bg %1       # Continuar en segon pla</code></pre>
-
-<p>Així podem comprovar com la descàrrega continua o s'atura segons l'estat del procés.</p>
-
-<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-
-</article>
-
-
-<article class="apartat" id="apartat6">
-
-<h2>6. Prioritat i finalització de processos</h2>
-
-<p>Amb renice podem intentar modificar la prioritat d'un procés.</p>
-
-<pre><code>renice -n -10 -p 1738</code></pre>
-
-<p>Per finalitzar els processos minador, primer busquem els seus PID:</p>
-
-<pre><code>pgrep -l minador</code></pre>
-
-<p>Després enviem SIGTERM amb kill:</p>
-
-<pre><code>kill PID</code></pre>
-
-<p>En el cas de l'espia, SIGTERM no funciona perquè el procés ignora aquesta senyal. Per això utilitzem SIGKILL:</p>
-
-<pre><code>kill -9 PID</code></pre>
-
-<p>Per mantenir una descàrrega activa encara que tanquem la terminal, utilitzem nohup:</p>
-
-<pre><code>nohup ./descarrega.sh &</code></pre>
-
-<p>Quan acabem, comprovem que no quedin processos de la missió en funcionament.</p>
-
-<pre><code>pgrep -l 'minador|espia|backup_nocturn|descarrega'</code></pre>
-
-<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-
-</article>
-
-
-<!-- SISTEMES DE FITXERS -->
-
-<article class="apartat" id="apartat7">
-
-<h2>7. Sistemes de fitxers</h2>
-
-<p>En aquesta part treballem amb un disc nou. Primer identifiquem els discos i les particions que tenim connectats.</p>
-
-<pre><code>lsblk -e7</code></pre>
-
-<p>Per consultar les característiques d'un disc concret utilitzem:</p>
-
-<pre><code>sudo fdisk -l /dev/sdd</code></pre>
-
-<p>Així podem identificar el disc nou i comprovar-ne la capacitat.</p>
-
-<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-
-</article>
-
-
-<article class="apartat" id="apartat8">
-
-<h2>8. Particionar i formatar el disc</h2>
-
-<p>Creem dues particions al disc nou amb fdisk. En l'exercici, la primera és d'1 GB i la segona ocupa la resta del disc.</p>
-
-<pre><code>sudo fdisk /dev/sdd</code></pre>
-
-<p>Després formatem la primera partició amb ext4:</p>
-
-<pre><code>sudo mkfs.ext4 -b 2048 -L particio1 /dev/sdd1</code></pre>
-
-<p>La segona partició la formatem amb NTFS:</p>
-
-<pre><code>sudo mkfs.ntfs -f -L particio2 /dev/sdd2</code></pre>
-
-<p>Comprovem els sistemes de fitxers:</p>
-
-<pre><code>lsblk -f /dev/sdd</code></pre>
-
-<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-
-</article>
-
-
-<article class="apartat" id="apartat9">
-
-<h2>9. Muntatge de les particions</h2>
-
-<p>Creem les carpetes on muntarem les dues particions:</p>
-
-<pre><code>sudo mkdir -p /var/particio1 /var/particio2</code></pre>
-
-<p>Fem un fitxer de prova i muntem les particions manualment:</p>
-
-<pre><code>sudo touch /var/particio1/abans_de_muntar.txt
-
-sudo mount -t ext4 /dev/sdd1 /var/particio1
-
-sudo mount -t ntfs-3g /dev/sdd2 /var/particio2</code></pre>
-
-<p>Comprovem que estan muntades:</p>
-
-<pre><code>df -hT | grep sdd</code></pre>
-
-<p>També canviem el propietari de la primera carpeta per poder-hi escriure com a usuari normal.</p>
-
-<pre><code>sudo chown $USER:$USER /var/particio1
-echo "hola" > /var/particio1/prova.txt</code></pre>
-
-<p>Per desmuntar les particions utilitzem:</p>
-
-<pre><code>sudo umount /var/particio1
-sudo umount /var/particio2</code></pre>
-
-<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-
-</article>
-
-
-<article class="apartat" id="apartat10">
-
-<h2>10. Muntatge permanent amb /etc/fstab</h2>
-
-<p>Perquè les particions es muntin automàticament quan s'inicia Ubuntu, configurem el fitxer /etc/fstab.</p>
-
-<p>Primer fem una còpia de seguretat del fitxer:</p>
-
-<pre><code>sudo cp /etc/fstab /etc/fstab.bak</code></pre>
-
-<p>Després consultem els UUID de les particions:</p>
-
-<pre><code>sudo blkid /dev/sdd1 /dev/sdd2</code></pre>
-
-<p>Obrim el fitxer de configuració:</p>
-
-<pre><code>sudo nano /etc/fstab</code></pre>
-
-<p>Afegim les dues particions utilitzant els UUID corresponents:</p>
-
-<pre><code>UUID=UUID_PARTICIO1 /var/particio1 ext4 defaults,nofail 0 2
-
-UUID=UUID_PARTICIO2 /var/particio2 ntfs-3g defaults,nofail 0 0</code></pre>
-
-<p>Substituïm els valors UUID_PARTICIO1 i UUID_PARTICIO2 pels UUID reals que hem consultat abans.</p>
-
-<p>Abans de reiniciar, recarreguem la configuració i comprovem que no hi hagi errors:</p>
-
-<pre><code>sudo systemctl daemon-reload
-sudo findmnt --verify
-sudo mount -a</code></pre>
-
-<p>Finalment, reiniciem l'ordinador i comprovem que les dues particions continuen muntades:</p>
-
-<pre><code>df -hT | grep sdd
-ls -l /var/particio1 /var/particio2</code></pre>
-
-<p>Amb això acabem el Sprint 2 de sistemes de fitxers i gestió de processos.</p>
-
-<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-
-</article>
-
-</section>
 </main>
 
-
-<footer class="peu">
-  <p class="peu-llicencia">
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
-       target="_blank" rel="license noopener">
-      <img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png"
-           alt="Llicència Creative Commons"
-           width="88" height="31">
-    </a>
-    <span>
-      Contingut sota llicència
-      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
-         target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>
-    </span>
-  </p>
-
-  <p class="autoria">
-    Autor/a: <strong>Nom Cognom1 Cognom2</strong> ·
-    Pràctica 0 · Sistemes Operatius (ISOPJ1)
-  </p>
+<footer>
+    <p>Sprint 2 - Sistemes Operatius</p>
+    <p>Autor: Josep Pardo</p>
 </footer>
 
 </body>
