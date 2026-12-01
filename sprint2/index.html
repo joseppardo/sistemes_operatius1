@@ -1,14 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Gestió de Processos.">
+  <meta name="description" content="Sprint 2: Gestió de processos i sistemes de fitxers en Linux.">
   <meta name="author" content="Nom Cognom1 Cognom2">
-  <meta name="keywords" content="Sprint 2, Gestió de Processos">
-  <title>Sprint 2 · Gestió de Processos</title>
+  <meta name="keywords" content="Sprint 2, Linux, Ubuntu, Processos, Sistemes de fitxers">
+  <title>Sprint 2 · Linux</title>
   <link rel="stylesheet" href="../css/estils.css">
 </head>
+
 <body>
 
 <header class="hero">
@@ -17,95 +19,396 @@
     <a href="../sprints.html">Windows</a>
     <a href="https://github.com/" target="_blank" rel="noopener">Codi a GitHub ↗</a>
   </nav>
+
   <div class="hero-titol">
-    <p class="miguetes"><a href="../index.html">Portada</a> / <a href="../sprints.html">Windows</a> / Sprint 2</p>
-    <h1>Sprint 2 · Gestió de Processos</h1>
-    <p class="subtitol">Preparació del projecte, instal·lació de les eines i obertura amb Visual Studio Code</p>
+    <p class="miguetes">
+      <a href="../index.html">Portada</a> /
+      <a href="../sprints.html">Windows</a> / Sprint 2
+    </p>
+    <h1>Sprint 2 · Linux</h1>
+    <p class="subtitol">Gestió de processos i sistemes de fitxers</p>
   </div>
 </header>
 
 <main class="contenidor">
-  <section class="panell">
-    <a id="index-apartats"></a>
-    <table class="taula-apartats">
-      <thead><tr><th>#</th><th>Apartat</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td><a href="#apartat1">Copiar les dades del projecte</a></td></tr>
-        <tr><td>2</td><td><a href="#apartat2">Crear l'entorn de Python i instal·lar les llibreries</a></td></tr>
-        <tr><td>3</td><td><a href="#apartat3">Instal·lar Ollama i descarregar el model</a></td></tr>
-        <tr><td>4</td><td><a href="#apartat4">Obrir la carpeta en l'editor</a></td></tr>
-      </tbody>
-    </table>
+<section class="panell">
 
-    <article class="apartat" id="apartat1">
-      <h2>1. Copiar les dades del projecte</h2>
-      <p>No fa falta crear les carpetes manualment perquè he utilitzat el fitxer ZIP, que ja conté l'estructura del projecte. Després de copiar-ne el contingut, podem comprovar que les carpetes hi són amb l'ordre <strong>ls</strong>.</p>
-      <p>En executar l'ordre, es mostren les carpetes <strong>asistente_tutoria</strong>, <strong>cuaderno</strong> i <strong>servicio_modelo</strong>.</p>
-      <img src="../img/sprint2/estructura-zip.png" alt="Terminal amb les carpetes del projecte després d'executar ls">
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-    </article>
+<a id="index-apartats"></a>
 
-    <article class="apartat" id="apartat2">
-      <h2>2. Crear l'entorn de Python i instal·lar les llibreries</h2>
-      <p>Primer actualitzem la llista de paquets del sistema i instal·lem <strong>python3-venv</strong> i <strong>curl</strong>, que necessitarem per preparar l'entorn i continuar amb la instal·lació.</p>
-      <pre><code>sudo apt update
-sudo apt install -y python3-venv curl</code></pre>
-      <img src="../img/sprint2/apt-update.png" alt="Terminal executant sudo apt update">
-      <img src="../img/sprint2/instal-lar-paquets.png" alt="Terminal instal·lant python3-venv i curl">
+<table class="taula-apartats">
+  <thead>
+    <tr><th>#</th><th>Apartat</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td><a href="#apartat1">Gestió de processos</a></td></tr>
+    <tr><td>2</td><td><a href="#apartat2">Creació dels scripts</a></td></tr>
+    <tr><td>3</td><td><a href="#apartat3">Reconeixement i consum de recursos</a></td></tr>
+    <tr><td>4</td><td><a href="#apartat4">Filtrar i controlar processos</a></td></tr>
+    <tr><td>5</td><td><a href="#apartat5">Primer i segon pla</a></td></tr>
+    <tr><td>6</td><td><a href="#apartat6">Prioritat i finalització de processos</a></td></tr>
+    <tr><td>7</td><td><a href="#apartat7">Sistemes de fitxers</a></td></tr>
+    <tr><td>8</td><td><a href="#apartat8">Particionar i formatar el disc</a></td></tr>
+    <tr><td>9</td><td><a href="#apartat9">Muntatge de les particions</a></td></tr>
+    <tr><td>10</td><td><a href="#apartat10">Muntatge permanent amb fstab</a></td></tr>
+  </tbody>
+</table>
 
-      <p>A continuació, creem un entorn virtual anomenat <strong>venv</strong> i l'activem. Això permet instal·lar les llibreries del projecte en un entorn separat.</p>
-      <pre><code>python3 -m venv venv
-source venv/bin/activate</code></pre>
-      <img src="../img/sprint2/crear-entorn-i-pip.png" alt="Creació i activació de l'entorn virtual de Python">
 
-      <p>Amb l'entorn activat, instal·lem les llibreries que apareixen en el procediment: pandas, scikit-learn, joblib, fastapi, uvicorn i requests.</p>
-      <pre><code>python -m pip install pandas==3.1.1 scikit-learn==1.9.1 joblib==1.6.0 fastapi==0.162.2 uvicorn==0.54.0 requests==2.34.2</code></pre>
-      <img src="../img/sprint2/instal-lar-dependencies.png" alt="Terminal instal·lant les dependències de Python amb pip">
-      <p>Finalment, comprovem que les llibreries es poden importar correctament. Si el terminal mostra <strong>ok</strong>, la comprovació s'ha completat.</p>
-      <pre><code>python -c "import sklearn, fastapi, uvicorn, pandas, requests; print('ok')"</code></pre>
-      <img src="../img/sprint2/comprovar-llibreries.png" alt="Comprovació de les importacions de les llibreries amb el resultat ok">
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-    </article>
+<!-- GESTIÓ DE PROCESSOS -->
 
-    <article class="apartat" id="apartat3">
-      <h2>3. Instal·lar Ollama i descarregar el model de llenguatge</h2>
-      <p>Amb l'entorn preparat, instal·lem <strong>Ollama</strong> utilitzant l'ordre que es mostra a continuació. Aquesta eina permet executar models de llenguatge en l'equip.</p>
-      <pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre>
-      <img src="../img/sprint2/instal-lar-ollama.png" alt="Terminal durant la instal·lació d'Ollama">
+<article class="apartat" id="apartat1">
 
-      <p>Després comprovem l'estat del servei per veure si Ollama està actiu.</p>
-      <pre><code>systemctl status ollama</code></pre>
-      <img src="../img/sprint2/estat-ollama.png" alt="Estat del servei Ollama actiu i en execució">
+<h2>1. Gestió de processos</h2>
 
-      <p>Quan el servei està en funcionament, descarreguem el model <strong>llama3.2:3b</strong>.</p>
-      <pre><code>ollama pull llama3.2:3b</code></pre>
-      <img src="../img/sprint2/descarregar-model.png" alt="Descàrrega del model llama3.2:3b amb Ollama">
+<p>En aquesta part del Sprint 2 aprenem a crear processos, consultar-ne l'estat i controlar els recursos que utilitzen.</p>
 
-      <p>Per acabar, executem <strong>ollama list</strong> per comprovar que el model s'ha descarregat i apareix a la llista.</p>
-      <pre><code>ollama list</code></pre>
-      <img src="../img/sprint2/llista-models.png" alt="Llista d'Ollama on apareix el model llama3.2:3b">
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-    </article>
+<p>Primer creem una carpeta per treballar:</p>
 
-    <article class="apartat" id="apartat4">
-      <h2>4. Obrir la carpeta en l'editor</h2>
-      <p>Finalment, obrim la carpeta del projecte amb un editor de codi. En aquest cas seleccionem <strong>Visual Studio Code</strong> en la finestra d'aplicacions i premem el botó per obrir-la.</p>
-      <img src="../img/sprint2/obrir-carpeta-vscode.png" alt="Finestra per seleccionar Visual Studio Code com a aplicació per obrir la carpeta">
-      <p>Quan s'obre Visual Studio Code, podem veure l'estructura de carpetes i els fitxers del projecte a l'explorador lateral.</p>
-      <img src="../img/sprint2/vscode-projecte-obert.png" alt="Projecte MLOps_abandono obert a Visual Studio Code">
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-    </article>
-  </section>
+<pre><code>mkdir ~/missio
+cd ~/missio
+pwd</code></pre>
+
+<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+
+</article>
+
+
+<article class="apartat" id="apartat2">
+
+<h2>2. Creació dels scripts</h2>
+
+<p>Creem diferents scripts per simular processos que consumeixen recursos de l'ordinador.</p>
+
+<p><strong>Minador:</strong> consumeix CPU constantment.</p>
+
+<pre><code>nano minador
+
+#!/bin/bash
+while true; do :; done</code></pre>
+
+<p><strong>Backup nocturn:</strong> simula una còpia de seguretat.</p>
+
+<pre><code>nano backup_nocturn
+
+#!/bin/bash
+while true; do sleep 60; done</code></pre>
+
+<p><strong>Espia:</strong> evita tancar-se amb SIGTERM.</p>
+
+<pre><code>nano espia
+
+#!/bin/bash
+trap 'echo "[espia] SIGTERM? Ni parlar-ne!"' TERM
+while true; do sleep 2; done</code></pre>
+
+<p><strong>Descarrega.sh:</strong> simula una descàrrega i guarda el progrés.</p>
+
+<pre><code>nano descarrega.sh
+
+#!/bin/bash
+taskset -cp 0 $$ > /dev/null
+for i in $(seq 1 100); do
+  for ((j=0; j<200000; j++)); do :; done
+  echo "Descarregant ubuntu.iso... $i %" > ~/missio/progres.txt
+done
+echo "ubuntu.iso COMPLETADA" > ~/missio/progres.txt</code></pre>
+
+<p>Finalment, creem el script que engega els processos:</p>
+
+<pre><code>nano sospitosos.sh
+
+#!/bin/bash
+cd ~/missio
+taskset -c 0 ./minador &
+taskset -c 0 ./minador &
+./backup_nocturn &
+./espia &
+echo "Fet. El servidor comença a anar lent..."</code></pre>
+
+<p>Donem permisos d'execució als fitxers:</p>
+
+<pre><code>chmod +x minador backup_nocturn espia descarrega.sh sospitosos.sh</code></pre>
+
+<p>I executem el script:</p>
+
+<pre><code>./sospitosos.sh</code></pre>
+
+<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+
+</article>
+
+
+<article class="apartat" id="apartat3">
+
+<h2>3. Reconeixement i consum de recursos</h2>
+
+<p>Utilitzem diferents ordres per consultar els processos del sistema.</p>
+
+<pre><code>echo $$          # PID de la shell
+ps               # Processos de la terminal
+ps -A | wc -l    # Comptar processos
+ps -u $USER      # Processos del nostre usuari
+pstree -p $USER  # Arbre de processos</code></pre>
+
+<p>Per observar el consum de recursos obrim:</p>
+
+<pre><code>top</code></pre>
+
+<p>Dins de top podem utilitzar aquestes tecles:</p>
+
+<ul>
+  <li><strong>P:</strong> ordenar per consum de CPU.</li>
+  <li><strong>M:</strong> ordenar per memòria.</li>
+  <li><strong>1:</strong> veure cada CPU separadament.</li>
+  <li><strong>Q:</strong> sortir.</li>
+</ul>
+
+<p>També podem mostrar els cinc processos que més CPU consumeixen:</p>
+
+<pre><code>ps aux --sort=-%cpu | head -6</code></pre>
+
+<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+
+</article>
+
+
+<article class="apartat" id="apartat4">
+
+<h2>4. Filtrar i controlar processos</h2>
+
+<p>Amb grep i pgrep podem buscar processos concrets.</p>
+
+<pre><code>ps aux | grep minador
+ps aux | grep [m]inador
+pgrep minador
+pgrep -l 'minador|espia|backup'</code></pre>
+
+<p>Per mostrar informació concreta dels processos:</p>
+
+<pre><code>ps -o pid,ppid,stat,etime,%cpu,comm -C minador,espia,backup_nocturn</code></pre>
+
+<p>També podem consultar quin és el procés pare:</p>
+
+<pre><code>ps -o pid,comm -p 1738</code></pre>
+
+<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+
+</article>
+
+
+<article class="apartat" id="apartat5">
+
+<h2>5. Primer i segon pla</h2>
+
+<p>Utilitzem dues terminals, T1 i T2, per controlar la descàrrega i observar-ne el progrés.</p>
+
+<p>A T1 creem el fitxer de progrés:</p>
+
+<pre><code>cd ~/missio
+echo "Encara no ha començat" > progres.txt</code></pre>
+
+<p>A T2 obrim un monitor que actualitza la informació cada segon:</p>
+
+<pre><code>watch -n 1 cat progres.txt</code></pre>
+
+<p>A T1 executem la descàrrega:</p>
+
+<pre><code>./descarrega.sh</code></pre>
+
+<p>Les ordres principals per controlar-la són:</p>
+
+<pre><code>Ctrl + Z    # Aturar temporalment
+jobs -l     # Consultar les tasques
+fg %1       # Continuar en primer pla
+bg %1       # Continuar en segon pla</code></pre>
+
+<p>Així podem comprovar com la descàrrega continua o s'atura segons l'estat del procés.</p>
+
+<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+
+</article>
+
+
+<article class="apartat" id="apartat6">
+
+<h2>6. Prioritat i finalització de processos</h2>
+
+<p>Amb renice podem intentar modificar la prioritat d'un procés.</p>
+
+<pre><code>renice -n -10 -p 1738</code></pre>
+
+<p>Per finalitzar els processos minador, primer busquem els seus PID:</p>
+
+<pre><code>pgrep -l minador</code></pre>
+
+<p>Després enviem SIGTERM amb kill:</p>
+
+<pre><code>kill PID</code></pre>
+
+<p>En el cas de l'espia, SIGTERM no funciona perquè el procés ignora aquesta senyal. Per això utilitzem SIGKILL:</p>
+
+<pre><code>kill -9 PID</code></pre>
+
+<p>Per mantenir una descàrrega activa encara que tanquem la terminal, utilitzem nohup:</p>
+
+<pre><code>nohup ./descarrega.sh &</code></pre>
+
+<p>Quan acabem, comprovem que no quedin processos de la missió en funcionament.</p>
+
+<pre><code>pgrep -l 'minador|espia|backup_nocturn|descarrega'</code></pre>
+
+<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+
+</article>
+
+
+<!-- SISTEMES DE FITXERS -->
+
+<article class="apartat" id="apartat7">
+
+<h2>7. Sistemes de fitxers</h2>
+
+<p>En aquesta part treballem amb un disc nou. Primer identifiquem els discos i les particions que tenim connectats.</p>
+
+<pre><code>lsblk -e7</code></pre>
+
+<p>Per consultar les característiques d'un disc concret utilitzem:</p>
+
+<pre><code>sudo fdisk -l /dev/sdd</code></pre>
+
+<p>Així podem identificar el disc nou i comprovar-ne la capacitat.</p>
+
+<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+
+</article>
+
+
+<article class="apartat" id="apartat8">
+
+<h2>8. Particionar i formatar el disc</h2>
+
+<p>Creem dues particions al disc nou amb fdisk. En l'exercici, la primera és d'1 GB i la segona ocupa la resta del disc.</p>
+
+<pre><code>sudo fdisk /dev/sdd</code></pre>
+
+<p>Després formatem la primera partició amb ext4:</p>
+
+<pre><code>sudo mkfs.ext4 -b 2048 -L particio1 /dev/sdd1</code></pre>
+
+<p>La segona partició la formatem amb NTFS:</p>
+
+<pre><code>sudo mkfs.ntfs -f -L particio2 /dev/sdd2</code></pre>
+
+<p>Comprovem els sistemes de fitxers:</p>
+
+<pre><code>lsblk -f /dev/sdd</code></pre>
+
+<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+
+</article>
+
+
+<article class="apartat" id="apartat9">
+
+<h2>9. Muntatge de les particions</h2>
+
+<p>Creem les carpetes on muntarem les dues particions:</p>
+
+<pre><code>sudo mkdir -p /var/particio1 /var/particio2</code></pre>
+
+<p>Fem un fitxer de prova i muntem les particions manualment:</p>
+
+<pre><code>sudo touch /var/particio1/abans_de_muntar.txt
+
+sudo mount -t ext4 /dev/sdd1 /var/particio1
+
+sudo mount -t ntfs-3g /dev/sdd2 /var/particio2</code></pre>
+
+<p>Comprovem que estan muntades:</p>
+
+<pre><code>df -hT | grep sdd</code></pre>
+
+<p>També canviem el propietari de la primera carpeta per poder-hi escriure com a usuari normal.</p>
+
+<pre><code>sudo chown $USER:$USER /var/particio1
+echo "hola" > /var/particio1/prova.txt</code></pre>
+
+<p>Per desmuntar les particions utilitzem:</p>
+
+<pre><code>sudo umount /var/particio1
+sudo umount /var/particio2</code></pre>
+
+<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+
+</article>
+
+
+<article class="apartat" id="apartat10">
+
+<h2>10. Muntatge permanent amb /etc/fstab</h2>
+
+<p>Perquè les particions es muntin automàticament quan s'inicia Ubuntu, configurem el fitxer /etc/fstab.</p>
+
+<p>Primer fem una còpia de seguretat del fitxer:</p>
+
+<pre><code>sudo cp /etc/fstab /etc/fstab.bak</code></pre>
+
+<p>Després consultem els UUID de les particions:</p>
+
+<pre><code>sudo blkid /dev/sdd1 /dev/sdd2</code></pre>
+
+<p>Obrim el fitxer de configuració:</p>
+
+<pre><code>sudo nano /etc/fstab</code></pre>
+
+<p>Afegim les dues particions utilitzant els UUID corresponents:</p>
+
+<pre><code>UUID=UUID_PARTICIO1 /var/particio1 ext4 defaults,nofail 0 2
+
+UUID=UUID_PARTICIO2 /var/particio2 ntfs-3g defaults,nofail 0 0</code></pre>
+
+<p>Substituïm els valors UUID_PARTICIO1 i UUID_PARTICIO2 pels UUID reals que hem consultat abans.</p>
+
+<p>Abans de reiniciar, recarreguem la configuració i comprovem que no hi hagi errors:</p>
+
+<pre><code>sudo systemctl daemon-reload
+sudo findmnt --verify
+sudo mount -a</code></pre>
+
+<p>Finalment, reiniciem l'ordinador i comprovem que les dues particions continuen muntades:</p>
+
+<pre><code>df -hT | grep sdd
+ls -l /var/particio1 /var/particio2</code></pre>
+
+<p>Amb això acabem el Sprint 2 de sistemes de fitxers i gestió de processos.</p>
+
+<p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+
+</article>
+
+</section>
 </main>
+
 
 <footer class="peu">
   <p class="peu-llicencia">
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">
-      <img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="Llicència Creative Commons Reconeixement-NoComercial-CompartirIgual 4.0" width="88" height="31">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+       target="_blank" rel="license noopener">
+      <img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png"
+           alt="Llicència Creative Commons"
+           width="88" height="31">
     </a>
-    <span>Contingut sota llicència <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
+    <span>
+      Contingut sota llicència
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+         target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>
+    </span>
   </p>
-  <p class="autoria">Autor/a: <strong>Nom Cognom1 Cognom2</strong> · Pràctica 0 · Sistemes Operatius (ISOPJ1)</p>
+
+  <p class="autoria">
+    Autor/a: <strong>Nom Cognom1 Cognom2</strong> ·
+    Pràctica 0 · Sistemes Operatius (ISOPJ1)
+  </p>
 </footer>
 
 </body>
